@@ -13,4 +13,4 @@ tags:
   fmContentType: posts
   --
 
-A new year. New country. Sort of. Today marks 9 months in Canada, after around couple of decades in the US. Keeping all the immigration aside, the move here has been somewhat seamless, no doubt because of my
+A new year. New country. Sort of. Today marks 9 months in Canada, after around couple of decades in the US. Keeping all the immigration aside, the move here has been somewhat seamless, no doubt because of my.
