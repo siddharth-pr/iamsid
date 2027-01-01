@@ -147,6 +147,7 @@ const gaScript = `
     <base href={SITE.base} />
   </head>
   <body class="bg-background text-foreground min-h-screen">
+    <div id="scroll-progress" aria-hidden="true"></div>
     {
       isGTM && (
         <noscript>
@@ -169,3 +170,50 @@ const gaScript = `
     </div>
   </body>
 </html>
+
+<style>
+  #scroll-progress {
+    position: fixed;
+    inset: 0 0 auto;
+    height: 3px;
+    background: var(--color-primary);
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+    z-index: 9999;
+  }
+</style>
+
+<script>
+  let frame = 0;
+
+  function updateScrollProgress() {
+    frame = 0;
+    const bar = document.getElementById('scroll-progress');
+    const root = document.scrollingElement ?? document.documentElement;
+    if (!bar) return;
+
+    const maxScroll = root.scrollHeight - root.clientHeight;
+    const progress = maxScroll > 0 ? Math.min(1, Math.max(0, root.scrollTop / maxScroll)) : 0;
+    bar.style.transform = `scaleX(${progress})`;
+  }
+
+  function scheduleUpdate() {
+    if (!frame) frame = requestAnimationFrame(updateScrollProgress);
+  }
+
+  const resizeObserver = new ResizeObserver(scheduleUpdate);
+
+  function onPageLoad() {
+    resizeObserver.disconnect();
+    resizeObserver.observe(document.documentElement);
+    resizeObserver.observe(document.body);
+    scheduleUpdate();
+  }
+
+  window.addEventListener('scroll', scheduleUpdate, { passive: true });
+  window.addEventListener('resize', scheduleUpdate);
+  document.addEventListener('astro:after-swap', scheduleUpdate);
+  document.addEventListener('astro:page-load', onPageLoad);
+  onPageLoad();
+</script>
