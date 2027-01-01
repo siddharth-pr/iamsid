@@ -2,9 +2,7 @@
 title: Newer Beginnings
 pubDate: 2027-01-01T18:13:11.987Z
 updatedDate: 2027-01-01T18:13:11.988Z
-tags:
-  - others
-draft: true
+tags: ['Meta']
 showCTA: true
 showComments: true
 lang: en
